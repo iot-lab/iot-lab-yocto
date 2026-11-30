@@ -59,6 +59,9 @@ RDEPENDS:${PN} = "openocd socat oml2 control-node-serial"
 RDEPENDS:${PN} += "python3 python3-pyserial"
 RDEPENDS:${PN} += "python3-bottle python3-paste"
 RDEPENDS:${PN} += "python3-pyelftools"
+RDEPENDS:${PN} += "python3-intelhex"
+# streaming of the measures (gateway_code/utils/fluent_bit.py)
+RDEPENDS:${PN} += "fluentbit"
 # for usermod on postinst
 RDEPENDS:${PN} += "shadow"
 RDEPENDS:${PN} += "openssh-ssh openssh-scp"
