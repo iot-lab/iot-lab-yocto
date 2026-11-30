@@ -161,9 +161,42 @@ IMAGE_INSTALL +="               \
 | recipes-kernel        | Currently unused — RPi kernels come straight from meta-raspberrypi, no local override needed |
 | recipes-connectivity  | OpenSSH, OML2, NTP                                                |
 | recipes-devtools      | OpenOCD, avrdude, edbg, avarice, segger-jlink, jimtcl, pseudo, Python3 dependencies |
-| recipes-extended      | sudo, procps                                                      |
+| recipes-extended      | sudo, procps, fluentbit (bbappend: streaming of the measures)     |
 | recipes-support       | Gateway python app (`gateway-code`), FTDI tools, LoRa gateway/packet-forwarder, mjpg-streamer, rtl-sdr, ykush, uhubctl, pycom-utils |
 
 See also `meta-iotlab/recipes.txt` for the canonical description of what each
 `recipes-*` category is meant to hold.
 
+
+### Releasing an image
+
+A release is a date, `YYYY.MM.DD`, the name of the git tag and of the
+`DISTRO_VERSION` of the images. Between releases, `master` builds a devel
+version that follows the branches of the IoT-LAB code (`AUTOREV`).
+
+1. Release the IoT-LAB code first: a tag of iot-lab-gateway on its `master`
+   branch and a tag of control_node_serial on `main` (the branches the
+   recipes fetch from: the pinned commit must be on them).
+2. One commit `meta-iotlab: release YYYY.MM.DD`:
+   - `meta-iotlab/conf/distro/iotlab.conf`: `DISTRO_VERSION = "YYYY.MM.DD"`
+     and `DISTRO_TYPE = "release"`
+   - `gateway-code_git.bb`: pin the gateway release, the tag in `SRC_URI`
+     and its commit in `SRCREV` (bitbake checks that they match):
+
+     ```
+     SRC_URI = "git://github.com/iot-lab/iot-lab-gateway.git;protocol=https;branch=master;tag=<version> \
+     ...
+     SRCREV = "<commit of the tag>"
+     ```
+
+   - `control-node-serial_git.bb`: the same, if a new release of it is used
+3. Build the images of every target (`make TARGET=<target> build-all`) and
+   test a gateway of each type on a dev site.
+4. Tag the commit `YYYY.MM.DD` and push it.
+5. Upload the images to the main server with iot-lab-install
+   (`playbooks/main/upload_yocto.yml`, `-e yocto_distro=walnascar
+   -e yocto_build_version=stable`), then deploy them on the sites
+   (`playbooks/site/setup_host.yml --tags download_yocto,upload_yocto`).
+6. One commit `meta-iotlab: switch back to devel`: `DISTRO_VERSION =
+   "<year>-devel"`, `DISTRO_TYPE = "dev"`, `SRCREV = "${AUTOREV}"` and no
+   `tag=` for gateway-code.
