@@ -93,8 +93,13 @@ ifdef BUILD_DOWNLOAD_DIR
 	sed -i "s/^\DL_DIR.*$$/DL_DIR ?= \"$(subst /,\/,$(BUILD_DOWNLOAD_DIR))\/downloads\"/" $@
 endif
 
+# The sub-modules are checked out on the commits recorded in this
+# repository. SUBMODULES_REMOTE=1 moves them to the latest commit of their
+# branch (.gitmodules) instead, to try an upstream update.
+SUBMODULES_REMOTE ?= 0
+
 submodules:
-	git submodule update --init --force --remote
+	git submodule update --init --force $(if $(filter 1,$(SUBMODULES_REMOTE)),--remote,)
 
 # # # # # # # # # # # # # # # # # # # # #
 # Building images and packages targets  #

@@ -53,7 +53,7 @@ Build Linux kernel
 Manual process
 --------------
 
-    $ git submodule update --init --remote (eg. only the first time)
+    $ git submodule update --init (eg. only the first time)
     $ source ./poky/oe-init-build-env build-rpi4
     $ bitbake -k iotlab-image-gateway-rpi4
     $ bitbake -k <pkg_name>
@@ -144,6 +144,12 @@ combined `poky` repository (later releases split it into separate
 to use the latest upstream commit on that branch using:
 
     $ git submodule update --remote
+
+The Makefile checks the sub-modules out on the commits recorded in this
+repository before each build. To build with the latest commits of their
+branch instead, set `SUBMODULES_REMOTE=1`:
+
+    $ make TARGET=rpi3 build-all SUBMODULES_REMOTE=1
 
 Should you need to update either of the sub-modules to a specific version,
 simply cd to it, git pull, inspect changes, then git checkout the desired
