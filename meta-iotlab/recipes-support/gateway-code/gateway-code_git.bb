@@ -60,6 +60,8 @@ RDEPENDS:${PN} += "python3 python3-pyserial"
 RDEPENDS:${PN} += "python3-bottle python3-paste"
 RDEPENDS:${PN} += "python3-pyelftools"
 RDEPENDS:${PN} += "python3-intelhex"
+# ESP32 open nodes (gateway_code/utils/esp.py runs esptool.py)
+RDEPENDS:${PN} += "python3-esptool"
 # streaming of the measures (gateway_code/utils/fluent_bit.py)
 RDEPENDS:${PN} += "fluentbit"
 # for usermod on postinst
