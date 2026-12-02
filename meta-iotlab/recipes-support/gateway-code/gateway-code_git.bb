@@ -62,6 +62,9 @@ RDEPENDS:${PN} += "python3-pyelftools"
 RDEPENDS:${PN} += "python3-intelhex"
 # ESP32 open nodes (gateway_code/utils/esp.py runs esptool.py)
 RDEPENDS:${PN} += "python3-esptool"
+# libgpiod: GPIO events of the open nodes wired to the gateway GPIOs and their
+# reset lines (gateway_code/utils/gpio_events.py, gpio_line.py)
+RDEPENDS:${PN} += "python3-gpiod"
 # streaming of the measures (gateway_code/utils/fluent_bit.py)
 RDEPENDS:${PN} += "fluentbit"
 # for usermod on postinst
