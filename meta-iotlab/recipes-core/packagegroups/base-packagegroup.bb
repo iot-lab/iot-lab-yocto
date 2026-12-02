@@ -19,5 +19,7 @@ RDEPENDS:${PN} += " \
     python3-pyocd \
     edbg \
     pycom-utils \
-    segger-jlink \
     "
+
+# No Segger J-Link software: not redistributable, it is added to the gateway
+# images when they are deployed on a site (iot-lab-install, upload_yocto)

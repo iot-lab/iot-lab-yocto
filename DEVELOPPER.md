@@ -160,7 +160,7 @@ IMAGE_INSTALL +="               \
 | recipes-bsp           | `uboot-netboot` (rpi2-5 network-boot script), `libubootenv`      |
 | recipes-kernel        | Currently unused — RPi kernels come straight from meta-raspberrypi, no local override needed |
 | recipes-connectivity  | OpenSSH, OML2, NTP                                                |
-| recipes-devtools      | OpenOCD, avrdude, edbg, avarice, segger-jlink, jimtcl, pseudo, Python3 dependencies |
+| recipes-devtools      | OpenOCD, avrdude, edbg, avarice, jimtcl, pseudo, Python3 dependencies |
 | recipes-extended      | sudo, procps, fluentbit (bbappend: streaming of the measures)     |
 | recipes-support       | Gateway python app (`gateway-code`), FTDI tools, LoRa gateway/packet-forwarder, mjpg-streamer, rtl-sdr, ykush, uhubctl, pycom-utils |
 
