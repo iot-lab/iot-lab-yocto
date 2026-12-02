@@ -5,7 +5,6 @@ include iotlab-image.inc
 IMAGE_INSTALL += " \
     kernel-modules \
     gateway-packagegroup \
-    rpi-gpio \
     mjpg-streamer \
     sudo \
     rtl-sdr \
