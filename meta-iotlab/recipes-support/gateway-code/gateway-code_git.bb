@@ -4,16 +4,16 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/CECILL-2.0;md5=574109ac4bdff61f
 
 DEPENDS = "python3 oml2 oml2-native"
 
-SRC_URI  = "git://github.com/iot-lab/iot-lab-gateway.git;protocol=https;branch=master;tag=2.13.0 \
+SRC_URI  = "git://github.com/iot-lab/iot-lab-gateway.git;protocol=https;branch=master \
 	    file://start_dc_on \
 	    file://stop_dc_on"
 
 PR = "r4"
-PV = "2.13.0"
+PV = "git-src${SRCDATE}-r${SRCPV}"
 
 S = "${UNPACKDIR}/git"
-# 2.13.0
-SRCREV = "c2069c40558507240a3ebaffe1f6b198555fc708"
+SRCREV = "${AUTOREV}"
+# release: tag=<version> in SRC_URI and the commit of the tag here
 
 # Add a package gateway-code-server with update-rc.d script & start|stop_dc_on scripts & post install dialout group
 # gateway: install gateway-code and gateway-code-server packages
