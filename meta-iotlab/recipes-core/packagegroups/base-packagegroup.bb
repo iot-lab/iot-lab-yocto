@@ -11,7 +11,7 @@ RDEPENDS:${PN} += " \
     initrdscripts-settime \
     initrdscripts-volatile \
     openocd \
-    openocd-git \
+    openocd-legacy \
     openocd-ti \
     python3-pyserial        \
     python3-intelhex        \
