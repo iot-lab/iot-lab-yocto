@@ -30,7 +30,7 @@ INITSCRIPT_PARAMS:${PN}-volatile = "start 80 S ."
 FILES:${PN}-volatile             = "${sysconfdir}/init.d/set_default_values_to_volatile.sh"
 
 # requires /etc/hosts to be configured by set_default_values
-RDEPENDS:${PN}-settime          += "coreutils"
+RDEPENDS:${PN}-settime          += "coreutils chrony"
 INITSCRIPT_NAME:${PN}-settime    = "set_time.sh"
 INITSCRIPT_PARAMS:${PN}-settime  = "start 81 S ."
 FILES:${PN}-settime              = "${sysconfdir}/init.d/set_time.sh"

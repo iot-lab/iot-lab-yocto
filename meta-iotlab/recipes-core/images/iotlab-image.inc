@@ -56,9 +56,8 @@ IMAGE_INSTALL +="               \
         socat                   \
         iputils                 \
         rsync                   \
-        ntp                     \
-        ntp-waitsync            \
-        ntp-utils               \
+        chrony                  \
+        chronyc                 \
         python3                 \
         python3-dev             \
         python3-misc            \
